@@ -51,3 +51,11 @@ if [ -f "$DOTFILES/personalize" ]; then
     chmod +x "$DOTFILES/personalize"
     ln -sf "$DOTFILES/personalize" "$HOME/personalize"
 fi
+
+# Link the shared OpenCode config. Keep machine-local/secret files (service.json,
+# auth.json, node_modules) untouched by leaving them out of dotfiles entirely.
+mkdir -p "$HOME/.config/opencode"
+if [ -f "$HOME/.config/opencode/opencode.json" ] && [ ! -L "$HOME/.config/opencode/opencode.json" ]; then
+    mv "$HOME/.config/opencode/opencode.json" "$HOME/.config/opencode/opencode.json.local.bak"
+fi
+ln -sfn "$DOTFILES/opencode/opencode.json" "$HOME/.config/opencode/opencode.json"
